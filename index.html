@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>삼성물산 VIP 출장: 독일-핀란드 출장</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 30vh; max-height: 300px; min-height: 250px; }
+        @media (min-width: 768px) { .chart-container { height: 40vh; max-height: 400px; } }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .nav-btn.active { background-color: #0f172a; color: white; border-color: #0f172a; }
+        .nav-btn { transition: all 0.3s ease; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#0284c7',
+                            accent: '#0d9488',
+                            light: '#e0f2fe'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased text-slate-800 selection:bg-brand-primary selection:text-white">
+
+    <!-- Chosen Palette: Executive Navy & Eco Teal (Slate-900, Sky-600, Teal-600, Slate-50) -->
+    <!-- Application Structure Plan: A centralized interactive dashboard designed for executive review. It avoids the linear, tedious format of a standard Excel itinerary. Instead, it uses a master-detail view (left timeline navigation, right dynamic content area) to allow users to quickly jump between days and topics. This structure is chosen because VIPs and planners need to quickly assess specific benchmarking targets (like HVAC on Day 4 or Smart Greenery on Day 7) without scrolling through unrelated travel logistics. The top section visualizes the core objectives to immediately set the context. -->
+    <!-- Visualization & Content Choices: 1. Objective Focus (Goal: Inform/Analyze) -> Doughnut Chart (Chart.js) to visually summarize the trip's technical goals, proving it's not just a tour. 2. Interactive Timeline (Goal: Organize/Change) -> HTML/Tailwind vertical buttons with state changes to easily navigate days. 3. Detail Cards (Goal: Inform) -> Dynamic HTML blocks updated via JS, clearly highlighting the "Benchmarking Target" vs "General Logistics". -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-brand-dark text-white pt-16 pb-12 px-6 sm:px-12 lg:px-24 shadow-lg">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center space-x-2 text-brand-light mb-4 text-sm font-semibold tracking-wider">
+                <span>우아한여행 VIP CONSULTING</span>
+                <span>•</span>
+                <span>SAMSUNG C&T</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">독일-핀란드 출장<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-teal-400">유럽 건축·설비 혁신 벤치마킹</span></h1>
+            <p class="text-lg text-slate-300 max-w-3xl leading-relaxed break-keep">독일의 고효율 복사냉난방 시스템부터 핀란드의 혁신적 업무 공간 및 친환경 스마트 조경까지. 세계 최고 수준의 하드웨어와 소프트웨어가 결합된 미래형 사옥 건립을 위한 7일간의 핵심 인사이트 탐방 일정입니다.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <section class="mb-16">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center">
+                    <span class="mr-2">📊</span> 출장 핵심 목표 및 인사이트 비중
+                </h2>
+                <p class="text-slate-600 mt-2">본 섹션은 이번 출장의 목적을 데이터로 시각화합니다. 단순한 시설 관람을 넘어, 신사옥 건립 실무에 직접적으로 적용될 기술적, 환경적 벤치마킹 요소들의 비중을 파악할 수 있습니다.</p>
+            </div>
+            <div class="glass-panel rounded-2xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between">
+                <div class="w-full md:w-1/2 mb-8 md:mb-0">
+                    <div class="chart-container">
+                        <canvas id="objectiveChart"></canvas>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 md:pl-12">
+                    <h3 class="text-xl font-bold mb-4">핵심 관찰 포인트</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-brand-primary text-xl mr-3">🏢</span>
+                            <div>
+                                <strong class="block text-slate-900">고효율 복사냉난방 (독일)</strong>
+                                <span class="text-sm text-slate-600">Zent Frenger, 도이치방크 트윈타워 등 에너지 절감 및 쾌적성 극대화 기술</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-brand-accent text-xl mr-3">🌿</span>
+                            <div>
+                                <strong class="block text-slate-900">스마트 조경 및 크린큐브 (핀란드)</strong>
+                                <span class="text-sm text-slate-600">Naava Group AI 센서 기반 식물 공기 정화 및 바이오필릭 오피스 디자인</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-sky-500 text-xl mr-3">💧</span>
+                            <div>
+                                <strong class="block text-slate-900">VIP 수경시설 및 웰니스 (핀란드)</strong>
+                                <span class="text-sm text-slate-600">슈퍼셀 사옥, 뢰윌리 스파, 클라리온 호텔 루프탑 수영장 등 최고급 휴식 공간</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900 flex items-center">
+                    <span class="mr-2">🗓️</span> 상세 일정 대시보드
+                </h2>
+                <p class="text-slate-600 mt-2">아래 타임라인의 일자를 클릭하여 해당 일의 핵심 벤치마킹 장소와 이동 동선을 확인하십시오. 모든 장소는 신사옥 건립 프로젝트에 즉각적인 영감을 줄 수 있는 곳으로 엄선되었습니다.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <aside class="w-full lg:w-1/4">
+                    <div class="sticky top-8 bg-white rounded-2xl p-4 shadow-sm border border-slate-200" id="timeline-container">
+                    </div>
+                </aside>
+
+                <article class="w-full lg:w-3/4">
+                    <div id="day-details-container" class="glass-panel rounded-3xl p-8 lg:p-10 shadow-lg min-h-[600px] transition-all duration-300">
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center mt-12">
+        <p class="text-sm">© 2026 우아한여행. Prepared for Samsung C&T. Confidential & Proprietary.</p>
+    </footer>
+
+    <script>
+        const itineraryData = [
+            {
+                day: 1,
+                date: "2026-06-10 (수)",
+                location: "인천 ✈️ 프랑크푸르트",
+                title: "유럽 건축 벤치마킹의 서막",
+                flight: "KE 945 (10:50 인천 출발 - 17:40 프랑크푸르트 도착)",
+                meals: { breakfast: "-", lunch: "-", dinner: "현지식" },
+                highlights: [
+                    { type: "logistics", title: "프랑크푸르트 국제공항 도착", desc: "전용 차량 탑승 및 가이드 미팅. VIP 의전 프로토콜 가동." },
+                    { type: "general", title: "호텔 투숙 및 휴식", desc: "장거리 비행 후 최상의 컨디션을 위한 5성급 호텔 체크인 및 석식." }
+                ],
+                focus: "이동 및 현지 적응"
+            },
+            {
+                day: 2,
+                date: "2026-06-11 (목)",
+                location: "프랑크푸르트 🚗 헤펜하임 🚗 하이델베르크",
+                title: "복사냉난방 시스템의 근원 확인",
+                flight: "전용 차량 이동 (총 약 100km)",
+                meals: { breakfast: "호텔식", lunch: "현지식", dinner: "한식" },
+                highlights: [
+                    { type: "benchmark", title: "Zent Frenger 본사 및 생산공장 시찰", desc: "엔씨소프트 사옥 적용 예정인 '복사냉난방' 관련 세계 최고 수준의 하드웨어 제조 현장 확인. 패널의 마감, 열전도 효율성, 실제 공조 시스템과의 결합 방식 실무진 미팅." },
+                    { type: "general", title: "하이델베르크 구시가지 건축 탐방", desc: "하이델베르크 성 조망 및 600년 역사의 마르크트 광장 방문. 독일 전통 건축물의 보존과 현대화 사례 간접 체감." }
+                ],
+                focus: "공조 시스템 엔지니어링"
+            },
+            {
+                day: 3,
+                date: "2026-06-12 (금)",
+                location: "프랑크푸르트 🚗 퀸첼스아우",
+                title: "바닥공조 및 환기 시스템 기술 교류",
+                flight: "전용 차량 이동",
+                meals: { breakfast: "호텔식", lunch: "현지식", dinner: "현지식" },
+                highlights: [
+                    { type: "benchmark", title: "Ziehl-Abegg 본사 방문", desc: "글로벌 환기 및 구동 시스템 선도 기업 시찰. 쾌적한 오피스 환경 구성을 위한 저소음 고효율 팬 모터 및 바닥 공조 시스템 작동 원리 확인." },
+                    { type: "general", title: "전문가 기술 세미나", desc: "현지 엔지니어와의 Q&A 세션을 통한 대규모 사옥 적용 시의 리스크 매니지먼트 논의." }
+                ],
+                focus: "환기 및 공기 역학"
+            },
+            {
+                day: 4,
+                date: "2026-06-13 (토)",
+                location: "프랑크푸르트 도심",
+                title: "복사패널 적용 랜드마크 실사",
+                flight: "도심 내 전용 차량 이동",
+                meals: { breakfast: "호텔식", lunch: "현지식", dinner: "한식" },
+                highlights: [
+                    { type: "benchmark", title: "도이치방크 트윈타워 (Green Towers)", desc: "전면 친환경 리모델링을 통해 에코핏(Ecophit) 복사냉난방 흑연 패널 시스템을 성공적으로 적용한 대표적 사례. 대규모 오피스 빌딩에서의 실제 운용 현황 및 에너지 절감 데이터 확인." },
+                    { type: "benchmark", title: "독일 체조 연맹 본부 (DTB HQ)", desc: "12,000sqm 오피스 전체에 젠더(Zehnder) 카보라인 천장 시스템 적용. 자연채광과 열교환기가 결합된 이상적인 오피스 환경 벤치마킹." },
+                    { type: "general", title: "뢰머광장 및 시청사 투어", desc: "프랑크푸르트 전통 건축미학 탐방 및 석식." }
+                ],
+                focus: "복사냉난방 실제 운용 사례"
+            },
+            {
+                day: 5,
+                date: "2026-06-14 (일)",
+                location: "프랑크푸르트 ✈️ 헬싱키",
+                title: "북유럽 웰니스 및 스파 혁신",
+                flight: "AY 1412 (11:30 FRA - 15:00 HEL)",
+                meals: { breakfast: "호텔식", lunch: "불포함(공항)", dinner: "현지식" },
+                highlights: [
+                    { type: "logistics", title: "핀란드 헬싱키 입국", desc: "북유럽 건축 탐방을 위한 헬싱키 공항 도착 및 전용 차량 탑승." },
+                    { type: "benchmark", title: "뢰윌리 헬싱키 (Löyly Helsinki)", desc: "FSC 인증 친환경 목재를 활용한 비정형 해안가 스파. 사옥 내 VIP 라운지 및 임직원 휴식 공간에 적용 가능한 지속가능한 목조 하드웨어 벤치마킹." },
+                    { type: "benchmark", title: "알라스 씨 풀 (Allas Sea Pool)", desc: "도심 인프라와 자연 수(水)공간의 세련된 연결성 확인. 도심형 복합 스파 시설의 동선 및 공간 구획 연구." }
+                ],
+                focus: "VIP 휴식 공간 및 목조 건축"
+            },
+            {
+                day: 6,
+                date: "2026-06-15 (월)",
+                location: "헬싱키 도심",
+                title: "글로벌 IT 사옥 및 수경시설의 미학",
+                flight: "도심 내 전용 차량 이동",
+                meals: { breakfast: "호텔식", lunch: "현지식", dinner: "현지식" },
+                highlights: [
+                    { type: "benchmark", title: "슈퍼셀(Supercell) 신사옥 견학", desc: "글로벌 탑티어 게임사의 '직원 중심' 업무 공간 디자인 분석. 목조 건축물 내의 자유로운 협업 공간 및 복지 시설 벤치마킹." },
+                    { type: "benchmark", title: "클라리온 호텔 루프탑 글래스 풀", desc: "지상 78m 높이, 수영장 바닥 일부가 투명한 유리로 설계된 하이엔드 수경시설. 사옥 최상층 적용 시 구조적 대담함과 개방감 부여 방식 연구." },
+                    { type: "benchmark", title: "하나사리(Hanasaari) 문화 센터", desc: "프라이빗 비즈니스 미팅 공간과 실내 수영장/사우나가 자연스럽게 융화된 '조용한 럭셔리(Quiet Luxury)' 디자인 관찰." }
+                ],
+                focus: "IT 업무 공간 및 하이엔드 수경시설"
+            },
+            {
+                day: 7,
+                date: "2026-06-16 (화)",
+                location: "헬싱키 도심",
+                title: "스마트 조경 및 실내 공기질 혁신",
+                flight: "도심 내 전용 차량 이동",
+                meals: { breakfast: "호텔식", lunch: "현지식", dinner: "현지식" },
+                highlights: [
+                    { type: "benchmark", title: "Naava Group 본사 및 쇼룸", desc: "AI 센서 결합 '스마트 그린월(Clean Cube)' 세계 1위 기업. 식물 뿌리 미생물을 활용한 공기 정화 효율 극대화 시스템 분석. 미래형 바이오필릭 오피스 구현을 위한 필수 코스." },
+                    { type: "general", title: "오디(Oodi) 중앙도서관 & 암석교회", desc: "시민을 위한 압도적 공공 건축물 오디 라이브러리의 공간 활용법 및 자연 암석을 그대로 활용한 템펠리아우키오 교회의 음향/조명 설계 감상." }
+                ],
+                focus: "바이오필릭 디자인 및 크린큐브"
+            }
+        ];
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            let html = '<div class="flex flex-col gap-2">';
+            
+            itineraryData.forEach((day, index) => {
+                html += `
+                    <button onclick="selectDay(${index})" id="btn-day-${index}" class="nav-btn w-full text-left px-5 py-4 rounded-xl border border-slate-200 hover:border-brand-primary hover:shadow-md bg-slate-50 flex items-center justify-between group">
+                        <div>
+                            <span class="block text-xs font-bold text-slate-400 mb-1 tracking-wider uppercase">Day ${day.day}</span>
+                            <span class="block text-sm font-semibold text-slate-800 group-hover:text-brand-primary transition-colors">${day.location.split(' ')[0]}</span>
+                        </div>
+                        <span class="text-slate-300 group-hover:text-brand-primary font-bold">→</span>
+                    </button>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function getIconForType(type) {
+            if(type === 'benchmark') return '<span class="text-2xl mr-4 p-2 bg-brand-light text-brand-primary rounded-lg shadow-sm">💡</span>';
+            if(type === 'logistics') return '<span class="text-2xl mr-4 p-2 bg-slate-100 text-slate-500 rounded-lg shadow-sm">✈️</span>';
+            return '<span class="text-2xl mr-4 p-2 bg-slate-100 text-slate-500 rounded-lg shadow-sm">📍</span>';
+        }
+
+        function selectDay(index) {
+            const data = itineraryData[index];
+            const container = document.getElementById('day-details-container');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-brand-dark', 'text-white');
+                btn.classList.add('bg-slate-50', 'text-slate-800');
+                btn.querySelector('span:nth-child(2)').classList.remove('text-white');
+            });
+            
+            const activeBtn = document.getElementById(`btn-day-${index}`);
+            activeBtn.classList.remove('bg-slate-50', 'text-slate-800');
+            activeBtn.classList.add('active', 'bg-brand-dark', 'text-white');
+            activeBtn.querySelector('span:nth-child(2)').classList.add('text-white');
+
+            let highlightsHtml = data.highlights.map(h => `
+                <div class="flex items-start p-5 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    ${getIconForType(h.type)}
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-900 mb-1 flex items-center">
+                            ${h.title}
+                            ${h.type === 'benchmark' ? '<span class="ml-3 px-2 py-0.5 text-[10px] font-bold bg-teal-100 text-teal-800 rounded uppercase tracking-wide">Key Target</span>' : ''}
+                        </h4>
+                        <p class="text-slate-600 leading-relaxed text-sm">${h.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="animate-fade-in">
+                    <div class="flex flex-wrap items-end justify-between mb-8 border-b border-slate-200 pb-6">
+                        <div>
+                            <span class="inline-block px-3 py-1 bg-brand-dark text-white text-xs font-bold rounded-full mb-3 tracking-widest uppercase">Day ${data.day} • ${data.date}</span>
+                            <h3 class="text-3xl font-extrabold text-slate-900 mb-2">${data.title}</h3>
+                            <p class="text-brand-primary font-semibold flex items-center"><span class="mr-2">📍</span> ${data.location}</p>
+                        </div>
+                        <div class="mt-4 lg:mt-0 text-right bg-slate-50 p-4 rounded-xl border border-slate-100">
+                            <span class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Daily Focus</span>
+                            <span class="text-lg font-bold text-brand-accent">${data.focus}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center">
+                            <span class="text-2xl mr-3">🛫</span>
+                            <div>
+                                <span class="block text-xs text-slate-500 font-bold uppercase">이동/교통</span>
+                                <span class="text-sm font-medium text-slate-800">${data.flight}</span>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center col-span-1 md:col-span-2">
+                            <span class="text-2xl mr-3">🍽️</span>
+                            <div class="flex space-x-6 w-full">
+                                <div><span class="block text-xs text-slate-500 font-bold uppercase">조식</span><span class="text-sm font-medium text-slate-800">${data.meals.breakfast}</span></div>
+                                <div><span class="block text-xs text-slate-500 font-bold uppercase">중식</span><span class="text-sm font-medium text-slate-800">${data.meals.lunch}</span></div>
+                                <div><span class="block text-xs text-slate-500 font-bold uppercase">석식</span><span class="text-sm font-medium text-slate-800">${data.meals.dinner}</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-bold text-slate-500 uppercase tracking-widest mb-4">상세 일정 및 벤치마킹 포인트</h4>
+                        ${highlightsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('objectiveChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['복사냉난방 (건축설비)', '스마트 조경 (크린큐브)', '하이엔드 수경시설', '혁신 업무/휴식 공간'],
+                    datasets: [{
+                        data: [35, 25, 20, 20],
+                        backgroundColor: [
+                            '#0284c7', 
+                            '#0d9488', 
+                            '#38bdf8', 
+                            '#0f172a'  
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { padding: 20, font: { family: "'Pretendard', sans-serif", size: 12 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) { return ' ' + context.label + ': ' + context.parsed + '%'; }
+                            },
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { size: 14, family: "'Pretendard', sans-serif" },
+                            bodyFont: { size: 13, family: "'Pretendard', sans-serif" },
+                            padding: 12,
+                            cornerRadius: 8
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            selectDay(3); 
+            initChart();
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+                .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
